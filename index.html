@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>FormPT tạo Phiếu học tập A4 - Lớp Toán Thầy Vũ Tiến Lực NHC</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 16px;
+      background: #f5f5f5;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 20px 24px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    h1 {
+      font-size: 1.4rem;
+      margin-top: 0;
+      text-align: center;
+    }
+    h2 {
+      font-size: 1.1rem;
+      margin-top: 1.2rem;
+      border-left: 4px solid #000;
+      padding-left: 8px;
+    }
+    label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: block;
+      margin: 8px 0 4px;
+    }
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-family: inherit;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+    textarea {
+      min-height: 70px;
+    }
+    .hint {
+      font-size: 0.82rem;
+      color: #555;
+      margin-bottom: 4px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .col {
+      flex: 1 1 260px;
+    }
+    button {
+      margin-top: 12px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: #111;
+      color: #fff;
+    }
+    button:active {
+      transform: translateY(1px);
+    }
+    .output-wrapper {
+      margin-top: 18px;
+    }
+    #output {
+      min-height: 260px;
+      background: #111;
+      color: #f1f1f1;
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      padding: 10px;
+      border: none;
+      box-sizing: border-box;
+    }
+    .footer-note {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #555;
+    }
+    .small {
+      font-size: 0.76rem;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>FormPT tạo Phiếu học tập A4<br/>Tạo infographic cho nội dung sau</h1>
+
+    <h2>1. Thông tin bài học</h2>
+    <div class="row">
+      <div class="col">
+        <label for="chuDe">Chủ đề / Tên bài học</label>
+        <div class="hint">Ví dụ: Hàm số bậc hai – CTST 10</div>
+        <input type="text" id="chuDe" placeholder="Nhập chủ đề / tên bài học..." />
+      </div>
+      <div class="col">
+        <label for="lopKhoi">Khối / Lớp (tùy chọn)</label>
+        <div class="hint">Ví dụ: Lớp 10, chương Hàm số</div>
+        <input type="text" id="lopKhoi" placeholder="Nhập khối / lớp nếu cần..." />
+      </div>
+    </div>
+
+    <h2>2. Nội dung chính để tạo Phiếu học tập</h2>
+
+    <label for="mucTieu">Mục tiêu bài học (2–4 ý)</label>
+    <div class="hint">Viết ngắn gọn, dạng gạch đầu dòng. Ví dụ: hiểu khái niệm, biết vẽ đồ thị, biết vận dụng...</div>
+    <textarea id="mucTieu" placeholder="- ...&#10;- ..."></textarea>
+
+    <label for="kienThucChot">Kiến thức chốt (3–5 ý quan trọng)</label>
+    <div class="hint">Công thức, định nghĩa, lưu ý sai lầm hay gặp, mẹo ghi nhớ...</div>
+    <textarea id="kienThucChot" placeholder="- ...&#10;- ..."></textarea>
+
+    <label for="nhiemVu">Gợi ý nhiệm vụ học tập (nếu có)</label>
+    <div class="hint">
+      Có thể gợi ý nhanh: câu hỏi khởi động, dạng bài luyện tập, câu vận dụng thực tế.<br/>
+      Nếu để trống, hệ thống vẫn dùng mẫu chung.
+    </div>
+    <textarea id="nhiemVu" placeholder="- Nhiệm vụ 1: ...&#10;- Nhiệm vụ 2: ...&#10;- Nhiệm vụ 3: ..."></textarea>
+
+    <h2>3. Phong cách sư phạm & Chế độ phiếu</h2>
+
+    <label for="phongCach">Chọn phong cách phiếu học tập (1 trong 10 phong cách)</label>
+    <div class="hint">Giúp các em thấy thú vị hơn, thầy có thể thay đổi phong cách theo từng tiết.</div>
+    <select id="phongCach">
+      <option value="classic">1. Cổ điển – Phiếu luyện tập chuẩn, bố cục rõ ràng</option>
+      <option value="game">2. Game hóa – Truy tìm kho báu / tích điểm sao</option>
+      <option value="tram">3. Trạm/Góc học tập – Station Rotation</option>
+      <option value="story">4. Kể chuyện – Storytelling, hành trình nhân vật</option>
+      <option value="comic">5. Comic – Ô truyện tranh để HS vẽ/viết</option>
+      <option value="mindmap">6. Mindmap – Sơ đồ tư duy trực quan</option>
+      <option value="exit">7. Exit Ticket – Phiếu “ra cửa” cuối tiết</option>
+      <option value="kwl">8. KWL – Biết gì / Muốn biết / Đã học được</option>
+      <option value="project">9. Dự án mini – Mini project 1 trang</option>
+      <option value="quizshow">10. Quiz Show – Rung chuông vàng / game hỏi đáp</option>
+    </select>
+
+    <label for="cheDoPhieu" style="margin-top:10px;">Chế độ phiếu: Màu hay Đen trắng?</label>
+    <div class="hint">Có thể yêu cầu Gemini tạo cả 2 phiên bản hoặc chỉ một loại.</div>
+    <select id="cheDoPhieu">
+      <option value="ca_hai">Tạo CẢ HAI: bản màu & bản đen trắng (khuyên dùng)</option>
+      <option value="mau">Chỉ bản màu (High visual, trình chiếu đẹp)</option>
+      <option value="den_trang">Chỉ bản đen trắng (in ấn tiết kiệm)</option>
+    </select>
+
+    <h2>4. Tạo FormPT</h2>
+    <button id="btnGenerate">Tạo FormPT cho Gemini</button>
+    <div class="small">Sau khi bấm, hãy copy toàn bộ nội dung bên dưới và dán vào Gemini.</div>
+
+    <div class="output-wrapper">
+      <label for="output">FormPT (đã kèm “Tạo infographic cho nội dung sau” và chữ “Lớp Toán Thầy Vũ Tiến Lực NHC”):</label>
+      <textarea id="output" readonly></textarea>
+      <div class="footer-note">
+        💡 Mẹo: nhấp vào ô trên rồi nhấn <b>Ctrl + A</b> → <b>Ctrl + C</b> để copy nhanh.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function generateFormPT() {
+      const chuDe = document.getElementById("chuDe").value.trim();
+      const lopKhoi = document.getElementById("lopKhoi").value.trim();
+      const mucTieu = document.getElementById("mucTieu").value.trim();
+      const kienThucChot = document.getElementById("kienThucChot").value.trim();
+      const nhiemVu = document.getElementById("nhiemVu").value.trim();
+      const phongCach = document.getElementById("phongCach").value;
+      const cheDoPhieu = document.getElementById("cheDoPhieu").value;
+
+      const chuDeText = chuDe !== "" ? chuDe : "một bài học Toán THPT";
+      const lopKhoiText = lopKhoi !== "" ? `Dành cho ${lopKhoi}.` : "";
+
+      const mucTieuText =
+        mucTieu !== ""
+          ? mucTieu
+          : "- Hiểu được nội dung trọng tâm của bài học.\n- Biết vận dụng kiến thức vào một số bài tập cơ bản.\n- Bước đầu liên hệ được với tình huống thực tế.";
+
+      const kienThucChotText =
+        kienThucChot !== ""
+          ? kienThucChot
+          : "- Khái niệm / định nghĩa quan trọng.\n- Công thức trọng tâm.\n- Lưu ý các sai lầm thường gặp.\n- Một mẹo ghi nhớ ngắn gọn.";
+
+      const nhiemVuText =
+        nhiemVu !== ""
+          ? nhiemVu
+          : "- Nhiệm vụ 1: Câu hỏi khởi động giúp học sinh tự khám phá khái niệm.\n- Nhiệm vụ 2: 1 câu trắc nghiệm, 1 câu đúng sai có giải thích, 1 bài tự luận ngắn.\n- Nhiệm vụ 3: Câu vận dụng liên hệ thực tế hoặc yêu cầu học sinh tự tạo ví dụ.";
+
+      const phongCachMap = {
+        classic:
+          "Phong cách cổ điển: Phiếu luyện tập chuẩn, bố cục rõ ràng, có tiêu đề, khung nhiệm vụ, vùng ghi chú và vùng tự đánh giá.",
+        game:
+          "Phong cách game hóa: Mỗi nhiệm vụ giống một 'màn chơi' hoặc 'trạm truy tìm kho báu', có tích điểm sao, huy hiệu nhỏ để tăng hứng thú.",
+        tram:
+          "Phong cách trạm/góc học tập: Phiếu được chia thành các 'Trạm 1, Trạm 2, Trạm 3' tương ứng với các nhiệm vụ hoặc mức độ tư duy khác nhau.",
+        story:
+          "Phong cách kể chuyện (storytelling): Xây dựng ngữ cảnh là một câu chuyện/hành trình nhân vật, mỗi nhiệm vụ là một bước trong câu chuyện.",
+        comic:
+          "Phong cách comic/truyện tranh: Bố trí các ô khung giống truyện tranh, có chỗ để học sinh vẽ nhanh hoặc viết lời thoại/ngắn gọn.",
+        mindmap:
+          "Phong cách sơ đồ tư duy (mindmap): Trung tâm là chủ đề, xung quanh là các nhánh lớn (khái niệm, ví dụ, sai lầm, vận dụng) với chỗ trống cho học sinh điền.",
+        exit:
+          "Phong cách Exit Ticket: Phiếu gọn, tập trung nhiều vào phần 'điều em hiểu', 'điều em còn thắc mắc', phù hợp dùng 5–10 phút cuối tiết.",
+        kwl:
+          "Phong cách KWL: Chia phiếu thành 3 vùng Know – Want – Learn để học sinh ghi điều đã biết, muốn biết và điều đã học được.",
+        project:
+          "Phong cách dự án mini: Phiếu định hướng cho một sản phẩm nhỏ (áp phích, poster, đoạn trình bày...) với các bước rõ ràng và tiêu chí đánh giá cơ bản.",
+        quizshow:
+          "Phong cách Quiz Show/Rung chuông vàng: Phiếu giống một mini gameshow với câu hỏi đánh số, ô điểm, và vùng ghi 'kết quả chung cuộc'."
+      };
+
+      const cheDoPhieuMap = {
+        ca_hai:
+          "Tạo HAI phiên bản: (1) bản màu (High visual, dùng khi trình chiếu hoặc học online), (2) bản đen trắng (tối ưu cho in ấn tiết kiệm nhưng vẫn rõ ràng).",
+        mau:
+          "Chỉ tạo bản màu (High visual), ưu tiên mảng màu, icon đơn giản, khối nổi bật để thu hút học sinh khi trình chiếu hoặc xem trên màn hình.",
+        den_trang:
+          "Chỉ tạo bản đen trắng, không dùng mảng màu đậm; thay bằng đường viền, họa tiết nét, pattern đơn giản để khi in vẫn đẹp và tiết kiệm mực."
+      };
+
+      const phongCachText = phongCachMap[phongCach] || "";
+      const cheDoPhieuText = cheDoPhieuMap[cheDoPhieu] || "";
+
+      let dauRaPhan;
+      if (cheDoPhieu === "ca_hai") {
+        dauRaPhan = "• Tạo HAI phiên bản: bản màu (High visual) và bản đen trắng (in ấn tiết kiệm).\n• Bản màu có thể dùng khi trình chiếu, bản đen trắng dùng khi phát phiếu giấy.";
+      } else if (cheDoPhieu === "mau") {
+        dauRaPhan = "• Tập trung thiết kế BẢN MÀU (High visual): dùng mảng màu, icon đơn giản, vẫn đảm bảo dễ đọc và thân thiện khi trình chiếu hoặc xem trên thiết bị.";
+      } else {
+        dauRaPhan = "• Tập trung thiết kế BẢN ĐEN TRẮNG: sử dụng đường viền, họa tiết nét, độ đậm nhạt chữ để phân biệt vùng thông tin, tối ưu cho in ấn tiết kiệm.";
+      }
+
+      const formpt = `
+Tạo infographic cho nội dung sau.
+
+Hãy tạo một Phiếu Học Tập A4 theo cấu trúc dạy học tích cực, dành cho học sinh THPT với chủ đề: "${chuDeText}". ${lopKhoiText}
+Thiết kế nội dung cô đọng – trực quan – dễ điền – dễ đánh giá, có thể in trên 1 trang A4.
+
+PHONG CÁCH SƯ PHẠM & THIẾT KẾ:
+• Áp dụng ${phongCachText}
+• Chế độ phiếu: ${cheDoPhieuText}
+
+YÊU CẦU CHUNG:
+• Ngắn gọn, rõ ràng, chỉ 1 trang A4.
+• Dùng tiêu đề, khung, gạch đầu dòng, không trình bày như một bài văn dài.
+• Ưu tiên phần để học sinh viết, vẽ, lập luận; không tràn lan chữ.
+
+CẤU TRÚC PHIẾU HỌC TẬP:
+
+1. MỤC TIÊU BÀI HỌC
+- Viết lại mục tiêu bài học dạng checklist để học sinh có thể tự đánh dấu khi hoàn thành.
+- Dựa trên các ý sau:
+${mucTieuText}
+
+2. KIẾN THỨC CHỐT
+- Tóm tắt 3–5 ý quan trọng nhất của bài học.
+- Dựa trên các gợi ý sau:
+${kienThucChotText}
+
+3. NHIỆM VỤ HỌC TẬP
+Thiết kế tối thiểu 3 nhiệm vụ tăng dần, theo mẫu:
+- Nhiệm vụ 1: Khởi động – câu hỏi gợi mở, giúp học sinh tự phát hiện kiến thức.
+- Nhiệm vụ 2: Luyện tập – gồm 1 bài trắc nghiệm, 1 bài đúng–sai có yêu cầu giải thích, 1 bài tự luận ngắn.
+- Nhiệm vụ 3: Vận dụng – câu hỏi mở giúp học sinh liên hệ thực tế hoặc tự tạo ví dụ mới.
+Có thể tham khảo các ý tưởng sau của giáo viên:
+${nhiemVuText}
+
+4. MINH CHỨNG HỌC TẬP
+- Tạo một khung hoặc vùng để học sinh ghi:
+  + Điều em rút ra sau khi hoàn thành phiếu.
+  + Một sai lầm em đã nhận ra và sửa lại.
+  + Một ví dụ mới do chính em nghĩ ra.
+
+5. TỰ ĐÁNH GIÁ CUỐI TRANG
+- Thiết kế bảng tự đánh giá theo thang 0–3 với các dòng:
+  + Mức độ hiểu bài.
+  + Mức độ hoàn thành nhiệm vụ.
+  + Mức độ hợp tác với bạn.
+- Thêm dòng để học sinh ghi:
+  "Điều em muốn hỏi thầy/cô: ....................."
+
+ĐẦU RA:
+${dauRaPhan}
+• Ngôn ngữ: tiếng Việt, văn phong sư phạm, gần gũi học sinh THPT.
+
+Lớp Toán Thầy Vũ Tiến Lực NHC
+`.trim();
+
+      const outputEl = document.getElementById("output");
+      outputEl.value = formpt;
+    }
+
+    document.getElementById("btnGenerate").addEventListener("click", generateFormPT);
+    // Tạo sẵn một prompt mẫu khi mở trang
+    window.addEventListener("load", generateFormPT);
+  </script>
+</body>
+</html>
